@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <Authors>Paget</Authors>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../src/Comparison.cs" Link="Comparison.cs" />
+    <Compile Include="../../../src/DatabaseFile.cs" Link="DatabaseFile.cs" />
+    <Compile Include="../../../src/TencentDatabase.cs" Link="TencentDatabase.cs" />
+    <EmbeddedResource Include="../../../data/tips.json" LogicalName="tips.json" />
+    <Compile Include="../../../src/SelectionTracker.cs" Link="SelectionTracker.cs" />
+    <Compile Include="../../../src/Gear.cs" Link="Gear.cs" />
+    <EmbeddedResource Include="../../../data/gear.json" LogicalName="gear.json" />
+    <EmbeddedResource Include="../../../data/stats.json" LogicalName="stats.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>HexAram</AssemblyName>
+    <Authors>Paget</Authors>
+    <Company>Paget</Company>
+    <Copyright>Paget</Copyright>
+    <Version>0.4.0</Version>
+    <TencentSnapshot Condition="'$(TencentSnapshot)'==''">..\data\tencent\16.24\20261230\HexAram.sqlite</TencentSnapshot>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF owns startup and sets per-monitor awareness via the manifest.
+         The Forms API is used only for the tray icon. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <ApplicationIcon>hex.ico</ApplicationIcon>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\tools\tests\LoadoutClient.Tests\Stub.cs" Link="Testing\Stub.cs" Condition="'$(Configuration)'=='Debug'"/>
+    <EmbeddedResource Include="..\data\stats.json" LogicalName="stats.json"/>
+    <EmbeddedResource Include="..\data\gear.json" LogicalName="gear.json"/>
+    <EmbeddedResource Include="..\data\tips.json" LogicalName="tips.json" Condition="Exists('..\data\tips.json')"/>
+    <Resource Include="hex.ico"/>
+    <None Include="..\tools\ocr\HexLens.exe" Link="HexLens.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\tools\ocr\HexLens.exe')"/>
+    <None Include="..\data\LICENSE;..\data\*.md" Link="data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="$(TencentSnapshot)" Link="data\HexAram.sqlite" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always"/>
+  </ItemGroup>
+</Project>
